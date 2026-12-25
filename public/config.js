@@ -3,7 +3,7 @@ window.BRAND_CONFIG = {
   email: 'blendsbydeepak@gmail.com',
   phone: '+919540069580', // International number, e.g. +91 followed by ten digits.
   whatsapp: '919540069580', // Digits only, country code included.
-  mapsUrl: '', // Verified Google Maps profile link.
+  mapsUrl: 'https://share.google/VZqiVlOIpISZfNJ5k', // Google Business profile share link supplied by Raj.
   reviewsUrl: '', // Verified Google Business reviews link.
   portfolio: [
   {
