@@ -7,7 +7,9 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 function expose(id,url){const link=document.getElementById(id);if(url){link.href=url;link.hidden=false;}}
 if(/^\+\d{8,15}$/.test(config.phone||''))expose('phoneLink','tel:'+config.phone);
-if(/^\d{8,15}$/.test(config.whatsapp||''))expose('waLink','https://wa.me/'+config.whatsapp);
+const hasWhatsapp=/^\d{8,15}$/.test(config.whatsapp||'');
+function whatsappLink(message){return 'https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(message);}
+if(hasWhatsapp)expose('waLink',whatsappLink('Hi Deepak, I would like to book a hair consultation. Please share your availability.'));
 function httpsOnly(value){try{return new URL(value).protocol==='https:'?value:'';}catch{return '';}}
 expose('mapLink',httpsOnly(config.mapsUrl));expose('reviewLink',httpsOnly(config.reviewsUrl));
 const gallery=document.getElementById('gallery');
@@ -18,6 +20,8 @@ const today=new Date();date.min=[today.getFullYear(),String(today.getMonth()+1).
 document.querySelectorAll('.service-link').forEach(link=>link.addEventListener('click',()=>{service.value=link.dataset.service;}));
 function enquiry(){return ['Hi Deepak, I would like to enquire about a hair consultation.','Name: '+document.getElementById('client').value.trim(),'Service: '+service.value,'Preferred date: '+(date.value||'Flexible'),'Desired look: '+(document.getElementById('details').value.trim()||'To discuss')].join('\n');}
 function mailLink(){return 'mailto:'+(config.email||'blendsbydeepak@gmail.com')+'?subject='+encodeURIComponent('Hair consultation enquiry')+'&body='+encodeURIComponent(enquiry());}
+const whatsappButton=document.getElementById('whatsappEnquiry');
+if(whatsappButton && hasWhatsapp){whatsappButton.hidden=false;whatsappButton.addEventListener('click',()=>{if(!form.reportValidity())return;status.textContent='WhatsApp will open with your enquiry. Please press Send there to contact Deepak.';window.open(whatsappLink(enquiry()),'_blank','noopener,noreferrer');});}
 form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;status.textContent='Your email app should open with your enquiry. Please press Send there to contact Deepak.';window.location.href=mailLink();});
 document.getElementById('copyEnquiry').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(enquiry());status.textContent='Enquiry copied. Open Instagram and paste the message into a direct message.';}catch{status.textContent='Copy was unavailable. Please use the email enquiry or type your message in Instagram.';}});
 document.getElementById('site-icon').href=document.querySelector('.brand-emblem').src;
